@@ -1580,7 +1580,7 @@ static ssize_t extract_entropy(struct entropy_store *r, void *buf,
  * This function extracts randomness from the "entropy pool", and
  * returns it in a userspace buffer.
  */
-static ssize_t extract_entropy_user(struct entropy_store *r, void __user *buf,
+static ssize_t __maybe_unused extract_entropy_user(struct entropy_store *r, void __user *buf,
 				    size_t nbytes)
 {
 	ssize_t ret = 0, i;

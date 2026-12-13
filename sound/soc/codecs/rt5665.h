@@ -12,6 +12,8 @@
 #ifndef __RT5665_H__
 #define __RT5665_H__
 
+#include <linux/regulator/consumer.h>
+
 #include <linux/wakelock.h>
 #include <sound/rt5665.h>
 

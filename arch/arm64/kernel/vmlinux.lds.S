@@ -209,6 +209,12 @@ SECTIONS
 	_sdata = .;
 	RW_DATA_SECTION(L1_CACHE_BYTES, PAGE_SIZE, THREAD_ALIGN)
 
+	__lcd_driver : ALIGN(8) {
+		__start___lcd_driver = .;
+		KEEP(*(__lcd_driver))
+		__stop___lcd_driver = .;
+	}
+
 	/*
 	 * Data written with the MMU off but read with the MMU on requires
 	 * cache lines to be invalidated, discarding up to a Cache Writeback

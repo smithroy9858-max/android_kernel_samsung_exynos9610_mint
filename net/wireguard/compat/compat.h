@@ -326,6 +326,7 @@ static inline int wait_for_random_bytes(void)
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0) && LINUX_VERSION_CODE >= KERNEL_VERSION(4, 2, 0) && !defined(ISRHEL8)
 #include <linux/random.h>
 #include <linux/slab.h>
+#if 0 /* Backported in 4.14.356 include/linux/random.h */
 struct rng_is_initialized_callback {
 	struct random_ready_callback cb;
 	atomic_t *rng_state;
@@ -365,6 +366,7 @@ static inline bool rng_is_initialized(void)
 	}
 	return false;
 }
+#endif
 #elif LINUX_VERSION_CODE < KERNEL_VERSION(4, 2, 0)
 /* This is a disaster. Without this API, we really have no way of
  * knowing if it's initialized. We just return that it has and hope
@@ -724,7 +726,7 @@ static inline void *skb_put_data(struct sk_buff *skb, const void *data, unsigned
 #endif
 #endif
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+#if 0 /* Backported in 4.14.356 include/linux/byteorder/generic.h */
 static inline void le32_to_cpu_array(u32 *buf, unsigned int words)
 {
 	while (words--) {

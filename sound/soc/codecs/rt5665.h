@@ -2011,7 +2011,6 @@ struct rt5665_priv {
 
     #define RT5665_NUM_SUPPLIES 2
     struct regulator_bulk_data supplies[RT5665_NUM_SUPPLIES];
-};
 
 	int sysclk;
 	int sysclk_src;

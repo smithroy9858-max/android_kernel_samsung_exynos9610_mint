@@ -386,6 +386,7 @@
  * should wake up processes which are selecting or polling on write
  * access to /dev/random.
  */
+static int random_read_wakeup_bits = 64;
 static int random_write_wakeup_bits = 28 * OUTPUT_POOL_WORDS;
 
 /*
@@ -1977,9 +1978,7 @@ random_read(struct file *file, char __user *buf, size_t nbytes, loff_t *ppos)
 {
 	int ret;
 
-	if (!crng_ready() &&
-	    ((kiocb->ki_flags & IOCB_NOWAIT) ||
-	     (kiocb->ki_filp->f_flags & O_NONBLOCK)))
+	if (!crng_ready() && (file->f_flags & O_NONBLOCK))
 		return -EAGAIN;
 
 	ret = wait_for_random_bytes();

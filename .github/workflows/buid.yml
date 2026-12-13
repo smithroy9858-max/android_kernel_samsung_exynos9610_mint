@@ -6,22 +6,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [a50]
-        variant: [oneui, aosp]
-        ksu: ['', -k]
-        susfs: ['', -s]
-        selinux: ['', -p]
-        exclude:
-        - ksu: ''
-          susfs: -s
-          selinux: ''
-        - ksu: ''
-          susfs: -s
-          selinux: -p
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -31,19 +15,17 @@ jobs:
       - name: Setup
         run: |
           sudo apt-get update
-          sudo apt install make libssl-dev curl bc pkg-config m4 libtool automake autoconf libelf-dev bzip2 p7zip-full jq python3 python-is-python3 -y 
+          sudo apt-get install -y make libssl-dev curl bc pkg-config m4 libtool automake autoconf libelf-dev bzip2 p7zip-full jq python3 python-is-python3
 
-      - name: Run build 
+      - name: Run build
         run: |
-          export ROM=${{ matrix.rom }}
-          export KSU=${{ matrix.ksu }}
-          export SUSFS=${{ matrix.susfs }}
-          export SELINUX=${{ matrix.selinux }}
-          export DEVICE=${{ matrix.device }}
-          export VARIANT=${{ matrix.variant }}
-          ./build.sh -d $DEVICE -v $VARIANT $KSU $SUSFS $SELINUX --android 12
+          ./build.sh -d m30s -v aosp -k -s --android 12
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.device }}-${{ matrix.variant }}-${{ matrix.ksu }}-${{ matrix.susfs }}-${{ matrix.selinux }}
-          path: "out/"
+          name: m30s-aosp-ksu-susfs-nomount
+          if-no-files-found: warn
+          path: |
+            out/*.zip
+            out/tmp/Image

@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 
-[ ! -e "KernelSU/kernel/setup.sh" ] && \
-git clone https://github.com/KernelSU-Next/KernelSU-Next KernelSU && 
-cd KernelSU && 
-cd ../
-
-if [[ $BUILD_SUSFS == 'true' && $BUILD_KERNEL_KSU == 'true' ]]; then
-    cd KernelSU && git checkout next-susfs && cd ../
-    patch -p1 < susfs.patch
+if [ ! -e "KernelSU/kernel/setup.sh" ]; then
+    git clone --depth=1 --branch v0.9.5 https://github.com/tiann/KernelSU.git KernelSU
+    if [[ $BUILD_SUSFS == 'true' && $BUILD_KERNEL_KSU == 'true' ]]; then
+        patch -d KernelSU -p1 < 10_enable_susfs_for_ksu.patch
+    fi
 fi
